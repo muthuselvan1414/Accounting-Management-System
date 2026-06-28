@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Settings — Accoun Track</title>
+  <link rel="stylesheet" href="/css/theme.css" />
+  <style>
+    .settings-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:20px}
+    .setting-section h3{font-size:0.9rem;font-weight:700;margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid var(--border)}
+  </style>
+</head>
+<body class="app-layout">
+<div id="mobileOverlay" class="mobile-overlay"></div>
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-logo"><div class="logo-box"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div><span class="logo-name">Accoun Track</span></div>
+  <nav class="sidebar-nav">
+    <span class="sidebar-section-label">Main</span>
+    <a href="/dashboard.html" class="nav-item" data-page="dashboard.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg><span class="nav-label">Dashboard</span></a>
+    <a href="/accounting.html" class="nav-item" data-page="accounting.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg><span class="nav-label">Daily Accounting</span></a>
+    <a href="/stock.html" class="nav-item" data-page="stock.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg><span class="nav-label">Stock Master</span></a>
+    <a href="/stock_sold.html" class="nav-item" data-page="stock_sold.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg><span class="nav-label">Stock Sold</span></a>
+    <span class="sidebar-section-label">Data</span>
+    <a href="/records.html" class="nav-item" data-page="records.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg><span class="nav-label">Records</span></a>
+    <a href="/analysis.html" class="nav-item" data-page="analysis.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg><span class="nav-label">Analysis</span></a>
+    <a href="/reports.html" class="nav-item" data-page="reports.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg><span class="nav-label">Reports</span></a>
+    <span class="sidebar-section-label">System</span>
+    <a href="/settings.html" class="nav-item" data-page="settings.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span class="nav-label">Settings</span></a>
+  </nav>
+  <div class="sidebar-bottom">
+    <button class="nav-item" id="themeBtn"><span id="themeIcon"></span><span class="nav-label">Toggle Theme</span></button>
+    <button class="nav-item danger" id="logoutBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg><span class="nav-label">Logout</span></button>
+  </div>
+</aside>
+
+<main class="main">
+  <header class="topbar">
+    <div style="display:flex;align-items:center;gap:14px">
+      <button class="icon-btn" id="menuBtn" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+      <button class="icon-btn" id="collapseBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+      <span class="page-title">Settings</span>
+    </div>
+  </header>
+
+  <div class="content">
+    <div class="settings-grid">
+      <!-- Company Info -->
+      <div class="card setting-section">
+        <h3>Company Information</h3>
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div class="form-group"><label class="form-label">Company Name</label><input type="text" id="sCompany" class="form-input" placeholder="My Business" /></div>
+          <div class="form-group"><label class="form-label">Currency</label>
+            <select id="sCurrency" class="form-select">
+              <option value="INR">INR — Indian Rupee (₹)</option>
+              <option value="USD">USD — US Dollar ($)</option>
+              <option value="EUR">EUR — Euro (€)</option>
+              <option value="GBP">GBP — British Pound (£)</option>
+              <option value="AED">AED — UAE Dirham (د.إ)</option>
+            </select>
+          </div>
+          <button class="btn btn-primary" id="saveCompanyBtn" onclick="saveCompany()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+            Save Settings
+          </button>
+        </div>
+      </div>
+
+      <!-- Change Password -->
+      <div class="card setting-section">
+        <h3>Change Password</h3>
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div class="form-group"><label class="form-label">Current Password</label><input type="password" id="sCurrPwd" class="form-input" placeholder="••••••••" /></div>
+          <div class="form-group"><label class="form-label">New Password</label><input type="password" id="sNewPwd" class="form-input" placeholder="••••••••" /></div>
+          <div class="form-group"><label class="form-label">Confirm New Password</label><input type="password" id="sConfirmPwd" class="form-input" placeholder="••••••••" /></div>
+          <button class="btn btn-primary" id="changePwdBtn" onclick="changePwd()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            Change Password
+          </button>
+        </div>
+      </div>
+
+      <!-- Backup & Restore -->
+      <div class="card setting-section">
+        <h3>Backup &amp; Restore</h3>
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <p style="font-size:0.85rem;color:var(--text-muted)">Download a backup of your accounts Excel file, or restore from a previous backup.</p>
+          <div id="lastBackupInfo" style="font-size:0.8rem;color:var(--text-muted)"></div>
+          <button class="btn btn-success" onclick="downloadBackup()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Backup Excel
+          </button>
+          <label class="btn btn-secondary" for="restoreFile" style="cursor:pointer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            Restore Excel
+          </label>
+          <input type="file" id="restoreFile" accept=".xlsx" style="display:none" onchange="restoreBackup(this)" />
+        </div>
+      </div>
+
+      <!-- App Info -->
+      <div class="card setting-section">
+        <h3>About</h3>
+        <div style="display:flex;flex-direction:column;gap:10px;font-size:0.875rem;color:var(--text-muted)">
+          <div style="display:flex;justify-content:space-between"><span>Application</span><strong style="color:var(--text)">Accoun Track</strong></div>
+          <div style="display:flex;justify-content:space-between"><span>Version</span><strong style="color:var(--text)">1.0.0</strong></div>
+          <div style="display:flex;justify-content:space-between"><span>Database</span><strong style="color:var(--text)">Excel (.xlsx)</strong></div>
+          <div style="display:flex;justify-content:space-between"><span>Backend</span><strong style="color:var(--text)">Node.js + Express</strong></div>
+          <div class="divider"></div>
+          <p style="font-size:0.78rem;text-align:center;opacity:0.6">Build by Pixify</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<div id="toast-container"></div>
+<script src="/js/app.js"></script>
+<script src="/js/settings.js"></script>
+<script>if(window.innerWidth<=1024)document.getElementById('menuBtn').style.display='flex';</script>
+</body>
+</html>

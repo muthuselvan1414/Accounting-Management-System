@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daily Accounting — Accoun Track</title>
+  <link rel="stylesheet" href="/css/theme.css" />
+  <style>
+    .summary-row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
+    .summary-box{background:var(--bg-input);border:1px solid var(--border);border-radius:var(--radius-sm);padding:14px;text-align:center}
+    .summary-box .lbl{font-size:0.72rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.05em}
+    .summary-box .val{font-size:1.3rem;font-weight:800;margin-top:4px}
+    @media(max-width:640px){.summary-row{grid-template-columns:1fr}}
+  </style>
+</head>
+<body class="app-layout">
+<div id="mobileOverlay" class="mobile-overlay"></div>
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-logo"><div class="logo-box"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div><span class="logo-name">Accoun Track</span></div>
+  <nav class="sidebar-nav">
+    <span class="sidebar-section-label">Main</span>
+    <a href="/dashboard.html" class="nav-item" data-page="dashboard.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg><span class="nav-label">Dashboard</span></a>
+    <a href="/accounting.html" class="nav-item" data-page="accounting.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg><span class="nav-label">Daily Accounting</span></a>
+    <a href="/stock.html" class="nav-item" data-page="stock.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg><span class="nav-label">Stock Master</span></a>
+    <a href="/stock_sold.html" class="nav-item" data-page="stock_sold.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg><span class="nav-label">Stock Sold</span></a>
+    <span class="sidebar-section-label">Data</span>
+    <a href="/records.html" class="nav-item" data-page="records.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg><span class="nav-label">Records</span></a>
+    <a href="/analysis.html" class="nav-item" data-page="analysis.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg><span class="nav-label">Analysis</span></a>
+    <a href="/reports.html" class="nav-item" data-page="reports.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg><span class="nav-label">Reports</span></a>
+    <span class="sidebar-section-label">System</span>
+    <a href="/settings.html" class="nav-item" data-page="settings.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span class="nav-label">Settings</span></a>
+  </nav>
+  <div class="sidebar-bottom">
+    <button class="nav-item" id="themeBtn"><span id="themeIcon"></span><span class="nav-label">Toggle Theme</span></button>
+    <button class="nav-item danger" id="logoutBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg><span class="nav-label">Logout</span></button>
+  </div>
+</aside>
+
+<main class="main">
+  <header class="topbar">
+    <div style="display:flex;align-items:center;gap:14px">
+      <button class="icon-btn" id="menuBtn" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+      <button class="icon-btn" id="collapseBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+      <span class="page-title">Daily Accounting</span>
+    </div>
+  </header>
+
+  <div class="content">
+    <div class="card">
+      <h2 style="font-size:1rem;font-weight:700;margin-bottom:20px">New Accounting Entry</h2>
+      <form id="accountingForm">
+        <!-- Row 1: Date & Time -->
+        <div class="form-grid" style="margin-bottom:16px">
+          <div class="form-group"><label class="form-label">Date *</label><input type="date" id="fDate" class="form-input" required /></div>
+          <div class="form-group"><label class="form-label">Time *</label><input type="time" id="fTime" class="form-input" required /></div>
+        </div>
+        <!-- Row 2: Stock -->
+        <div class="form-grid" style="margin-bottom:16px">
+          <div class="form-group"><label class="form-label">Stock Name *</label>
+            <select id="fStock" class="form-select" required><option value="">Select stock...</option></select></div>
+          <div class="form-group"><label class="form-label">Stock Rate (Purchase)</label><div class="calc-box" id="fStockRate">—</div></div>
+          <div class="form-group"><label class="form-label">Selling Rate *</label><input type="number" id="fSellingRate" class="form-input" placeholder="0.00" step="0.01" min="0" required /></div>
+          <div class="form-group"><label class="form-label">Quantity *</label><input type="number" id="fQty" class="form-input" placeholder="0" step="0.01" min="0" required /></div>
+        </div>
+        <!-- Row 3: Expenses -->
+        <div style="background:var(--bg-input);border:1px solid var(--border);border-radius:var(--radius-sm);padding:16px;margin-bottom:16px">
+          <p style="font-size:0.8rem;font-weight:700;color:var(--text-muted);margin-bottom:12px;text-transform:uppercase;letter-spacing:.06em">Expenses</p>
+          <div class="form-grid">
+            <div class="form-group"><label class="form-label">Employee Salary</label><input type="number" id="fSalary" class="form-input" placeholder="0.00" step="0.01" min="0" /></div>
+            <div class="form-group"><label class="form-label">Diesel Expense</label><input type="number" id="fDiesel" class="form-input" placeholder="0.00" step="0.01" min="0" /></div>
+            <div class="form-group"><label class="form-label">EB Bill</label><input type="number" id="fEB" class="form-input" placeholder="0.00" step="0.01" min="0" /></div>
+            <div class="form-group"><label class="form-label">Snacks Bill</label><input type="number" id="fSnacks" class="form-input" placeholder="0.00" step="0.01" min="0" /></div>
+            <div class="form-group"><label class="form-label">Vehicle Maintenance</label><input type="number" id="fVehicle" class="form-input" placeholder="0.00" step="0.01" min="0" /></div>
+            <div class="form-group"><label class="form-label">Other Charges</label><input type="number" id="fOther" class="form-input" placeholder="0.00" step="0.01" min="0" /></div>
+          </div>
+          <div class="form-group" style="margin-top:12px"><label class="form-label">Other Charge Description</label><input type="text" id="fOtherDesc" class="form-input" placeholder="Describe other charges..." /></div>
+        </div>
+        <!-- Notes -->
+        <div class="form-group" style="margin-bottom:20px"><label class="form-label">Notes</label><textarea id="fNotes" class="form-textarea" rows="2" placeholder="Additional notes..."></textarea></div>
+
+        <!-- Auto Summary -->
+        <div class="summary-row">
+          <div class="summary-box"><div class="lbl">Income</div><div class="val" id="calcIncome" style="color:var(--success)">₹0.00</div></div>
+          <div class="summary-box"><div class="lbl">Total Expense</div><div class="val" id="calcExpense" style="color:var(--danger)">₹0.00</div></div>
+          <div class="summary-box"><div class="lbl">Profit</div><div class="val" id="calcProfit">₹0.00</div></div>
+        </div>
+
+        <div style="display:flex;gap:12px;margin-top:20px;justify-content:flex-end">
+          <button type="button" class="btn btn-secondary" onclick="resetForm()">Reset</button>
+          <button type="submit" class="btn btn-primary" id="saveBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+            Save Entry
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</main>
+
+<div id="toast-container"></div>
+<script src="/js/app.js"></script>
+<script src="/js/accounting.js"></script>
+<script>if(window.innerWidth<=1024)document.getElementById('menuBtn').style.display='flex';</script>
+</body>
+</html>

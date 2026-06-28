@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login — Accoun Track</title>
+  <meta name="description" content="Secure login to AccounTrack Accounting Management System" />
+  <link rel="stylesheet" href="/css/theme.css" />
+  <style>
+    body { display:flex; align-items:center; justify-content:center; min-height:100vh; background:var(--bg); }
+    body::before {
+      content:''; position:fixed; inset:0; z-index:0;
+      background: radial-gradient(ellipse at 20% 50%, rgba(99,102,241,0.15) 0%, transparent 60%),
+                  radial-gradient(ellipse at 80% 20%, rgba(139,92,246,0.1) 0%, transparent 50%);
+      pointer-events:none;
+    }
+    .login-wrap { position:relative; z-index:1; width:100%; max-width:420px; padding:20px; }
+    .login-card {
+      background: var(--bg-card); backdrop-filter: var(--glass-blur);
+      border:1px solid var(--border); border-radius:20px; padding:40px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    }
+    .login-logo { display:flex; align-items:center; gap:12px; justify-content:center; margin-bottom:8px; }
+    .login-logo .logo-box { width:48px; height:48px; border-radius:14px; }
+    .login-logo .logo-box svg { width:26px; height:26px; }
+    .login-title { text-align:center; font-size:1.6rem; font-weight:800; margin-bottom:4px; }
+    .login-subtitle { text-align:center; color:var(--text-muted); font-size:0.875rem; margin-bottom:30px; }
+    .login-form { display:flex; flex-direction:column; gap:18px; }
+    .input-wrap { position:relative; }
+    .input-wrap svg { position:absolute; left:14px; top:50%; transform:translateY(-50%); width:18px; height:18px; color:var(--text-muted); pointer-events:none; }
+    .input-wrap input { padding-left:42px; }
+    .eye-btn { position:absolute; right:12px; top:50%; transform:translateY(-50%); background:none; border:none; cursor:pointer; color:var(--text-muted); padding:4px; }
+    .login-btn { width:100%; padding:12px; font-size:1rem; border-radius:10px; margin-top:4px; }
+    .login-error { background:rgba(239,68,68,0.12); border:1px solid rgba(239,68,68,0.3); color:var(--danger); padding:10px 14px; border-radius:8px; font-size:0.875rem; display:none; }
+    .theme-toggle-login { position:fixed; top:20px; right:20px; }
+    .default-cred { background:rgba(99,102,241,0.1); border:1px solid rgba(99,102,241,0.2); border-radius:8px; padding:10px 14px; font-size:0.78rem; color:var(--text-muted); text-align:center; margin-top:6px; }
+  </style>
+</head>
+<body>
+  <div id="toast-container"></div>
+  <button class="icon-btn theme-toggle-login" id="themeIcon" onclick="toggleTheme()" title="Toggle theme">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/></svg>
+  </button>
+
+  <div class="login-wrap">
+    <div class="login-card">
+      <div class="login-logo">
+        <div class="logo-box" style="background:linear-gradient(135deg,#6366f1,#8b5cf6);display:flex;align-items:center;justify-content:center;box-shadow:0 0 20px rgba(99,102,241,0.4)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" width="26" height="26"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        </div>
+      </div>
+      <h1 class="login-title gradient-text">Accoun Track</h1>
+      <p class="login-subtitle">Accounting Management System</p>
+
+      <div class="login-error" id="loginError"></div>
+
+      <form class="login-form" id="loginForm" autocomplete="off">
+        <div class="form-group">
+          <label class="form-label" for="username">Username</label>
+          <div class="input-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <input type="text" id="username" class="form-input" placeholder="Enter username" required autocomplete="username" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="password">Password</label>
+          <div class="input-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <input type="password" id="password" class="form-input" placeholder="Enter password" required autocomplete="current-password" />
+            <button type="button" class="eye-btn" id="eyeBtn" onclick="togglePwd()">
+              <svg id="eyeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary login-btn" id="loginBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+          Sign In
+        </button>
+      </form>
+      <div class="default-cred">Default: <strong>admin</strong> / <strong>admin123</strong></div>
+    </div>
+  </div>
+
+  <script src="/js/app.js"></script>
+  <script>
+    // Redirect if already logged in
+    fetch('/api/auth/me').then(r => { if (r.ok) window.location.href = '/dashboard.html'; }).catch(()=>{});
+
+    function togglePwd() {
+      const inp = document.getElementById('password');
+      const ico = document.getElementById('eyeIcon');
+      if (inp.type === 'password') {
+        inp.type = 'text';
+        ico.innerHTML = `<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/>`;
+      } else {
+        inp.type = 'password';
+        ico.innerHTML = `<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>`;
+      }
+    }
+
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('loginBtn');
+      const err = document.getElementById('loginError');
+      err.style.display = 'none';
+      setLoading(btn, true, 'Signing in...');
+      try {
+        await api('/api/auth/login', {
+          method: 'POST',
+          body: JSON.stringify({ username: document.getElementById('username').value.trim(), password: document.getElementById('password').value })
+        });
+        showToast('Login successful! Redirecting...', 'success');
+        setTimeout(() => window.location.href = '/dashboard.html', 700);
+      } catch (e) {
+        err.textContent = e.message;
+        err.style.display = 'block';
+        setLoading(btn, false);
+      }
+    });
+  </script>
+</body>
+</html>
