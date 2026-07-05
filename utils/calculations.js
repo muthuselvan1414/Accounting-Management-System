@@ -4,6 +4,19 @@
 
 const n = (v) => parseFloat(v) || 0;
 
+function parseSafeDate(d) {
+  if (!d) return new Date().toISOString().slice(0, 10);
+  if (typeof d === 'number') {
+    const date = new Date(Math.round((d - 25569) * 86400 * 1000));
+    return isNaN(date.getTime()) ? new Date().toISOString().slice(0, 10) : date.toISOString().slice(0, 10);
+  }
+  const dateStr = String(d).trim();
+  if (/^\d{4}-\d{2}-\d{2}/.test(dateStr)) return dateStr.slice(0, 10);
+  const parsed = new Date(dateStr);
+  if (!isNaN(parsed.getTime())) return parsed.toISOString().slice(0, 10);
+  return dateStr;
+}
+
 /** Income = Selling Rate × Quantity */
 function calculateIncome(sellingRate, quantity) {
   return parseFloat((n(sellingRate) * n(quantity)).toFixed(2));
@@ -32,6 +45,7 @@ function calculateEntry(entry) {
   const sellingRate = n(entry.sellingRate);
   const quantity    = n(entry.quantity);
   const stockRate   = n(entry.stockRate);
+  const date        = parseSafeDate(entry.date);
 
   const income      = calculateIncome(sellingRate, quantity);
   const stockCost   = calculateStockCost(stockRate, quantity);
@@ -45,7 +59,7 @@ function calculateEntry(entry) {
   const totalExpense = calculateTotalExpense({ stockCost, salary, diesel, ebBill, snacks, vehicle, other });
   const profit       = calculateProfit(income, totalExpense);
 
-  return { ...entry, income, stockCost, totalExpense, profit };
+  return { ...entry, date, income, stockCost, totalExpense, profit };
 }
 
-module.exports = { calculateIncome, calculateStockCost, calculateTotalExpense, calculateProfit, calculateEntry };
+module.exports = { calculateIncome, calculateStockCost, calculateTotalExpense, calculateProfit, calculateEntry, parseSafeDate };

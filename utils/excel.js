@@ -24,10 +24,14 @@ function ensureDir() {
 
 function readSheet(filePath, sheetName) {
   try {
-    const wb = XLSX.readFile(filePath);
+    if (!fs.existsSync(filePath)) return [];
+    const wb = XLSX.readFile(filePath, { cellDates: true, dateNF: 'yyyy-mm-dd' });
     const ws = wb.Sheets[sheetName];
-    return ws ? XLSX.utils.sheet_to_json(ws) : [];
-  } catch (e) { return []; }
+    return ws ? XLSX.utils.sheet_to_json(ws, { defval: "" }) : [];
+  } catch (e) {
+    console.error(`readSheet error for ${sheetName}:`, e.message);
+    throw new Error(`Failed to read from Excel database. Ensure the file is not locked: ${e.message}`);
+  }
 }
 
 function writeSheet(filePath, sheetName, data) {
@@ -37,7 +41,10 @@ function writeSheet(filePath, sheetName, data) {
     XLSX.utils.book_append_sheet(wb, ws, sheetName);
     XLSX.writeFile(wb, filePath);
     return true;
-  } catch (e) { console.error('writeSheet error:', e.message); return false; }
+  } catch (e) {
+    console.error('writeSheet error:', e.message);
+    return false;
+  }
 }
 
 // ── Bootstrap ────────────────────────────────────────────────────────────────
@@ -76,7 +83,7 @@ function addAccount(entry) {
   const data = getAllAccounts();
   const row  = { id: uuidv4(), ...entry };
   data.push(row);
-  writeSheet(FILES.accounts, 'Accounts', data);
+  if (!writeSheet(FILES.accounts, 'Accounts', data)) throw new Error('Database write failed. File might be open in Excel.');
   return row;
 }
 
@@ -85,7 +92,7 @@ function updateAccount(id, updates) {
   const idx  = data.findIndex(r => r.id === id);
   if (idx === -1) return null;
   data[idx] = { ...data[idx], ...updates, updatedAt: new Date().toISOString() };
-  writeSheet(FILES.accounts, 'Accounts', data);
+  if (!writeSheet(FILES.accounts, 'Accounts', data)) throw new Error('Database write failed. File might be open in Excel.');
   return data[idx];
 }
 
@@ -94,7 +101,7 @@ function deleteAccount(id) {
   const before = data.length;
   data = data.filter(r => r.id !== id);
   if (data.length === before) return false;
-  writeSheet(FILES.accounts, 'Accounts', data);
+  if (!writeSheet(FILES.accounts, 'Accounts', data)) throw new Error('Database write failed. File might be open in Excel.');
   return true;
 }
 
@@ -106,7 +113,7 @@ function addStock(item) {
   const now  = new Date().toISOString();
   const row  = { id: uuidv4(), stockName: item.stockName, purchaseRate: parseFloat(item.purchaseRate), createdAt: now, updatedAt: now };
   data.push(row);
-  writeSheet(FILES.stock, 'StockMaster', data);
+  if (!writeSheet(FILES.stock, 'StockMaster', data)) throw new Error('Database write failed. File might be open in Excel.');
   return row;
 }
 
@@ -115,7 +122,7 @@ function updateStock(id, updates) {
   const idx  = data.findIndex(r => r.id === id);
   if (idx === -1) return null;
   data[idx] = { ...data[idx], ...updates, updatedAt: new Date().toISOString() };
-  writeSheet(FILES.stock, 'StockMaster', data);
+  if (!writeSheet(FILES.stock, 'StockMaster', data)) throw new Error('Database write failed. File might be open in Excel.');
   return data[idx];
 }
 
@@ -124,7 +131,7 @@ function deleteStock(id) {
   const before = data.length;
   data = data.filter(r => r.id !== id);
   if (data.length === before) return false;
-  writeSheet(FILES.stock, 'StockMaster', data);
+  if (!writeSheet(FILES.stock, 'StockMaster', data)) throw new Error('Database write failed. File might be open in Excel.');
   return true;
 }
 
@@ -142,7 +149,7 @@ function updateSettings(updates) {
   rows.forEach(r => { map[r.key] = r.value; });
   Object.assign(map, updates);
   const newRows = Object.keys(map).map(k => ({ key: k, value: map[k] }));
-  writeSheet(FILES.settings, 'Settings', newRows);
+  if (!writeSheet(FILES.settings, 'Settings', newRows)) throw new Error('Database write failed. File might be open in Excel.');
   return map;
 }
 

@@ -34,7 +34,7 @@ async function loadDashboard() {
     } else {
       tbody.innerHTML = recRes.data.map(r => `
         <tr>
-          <td>${r.date.slice(0,10)}</td>
+          <td>${safeDateStr(r.date)}</td>
           <td>${r.stockName}</td>
           <td>${r.quantity}</td>
           <td class="pos">${fmt(r.income)}</td>

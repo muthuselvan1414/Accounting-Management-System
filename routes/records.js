@@ -7,7 +7,44 @@ const multer  = require('multer');
 const XLSX    = require('xlsx');
 const { requireAuth } = require('../middleware/auth');
 const { getAllAccounts, addAccount, updateAccount, deleteAccount, writeSheet, FILES } = require('../utils/excel');
-const { calculateEntry } = require('../utils/calculations');
+const { calculateEntry, parseSafeDate } = require('../utils/calculations');
+
+function normalizeImportRow(row) {
+  const normalized = {};
+  const map = {
+    date: ['date', 'date&time'],
+    time: ['time'],
+    stockname: ['stockname', 'stock', 'name'],
+    stockrate: ['stockrate', 'purchaserate', 'rate'],
+    sellingrate: ['sellingrate', 'selling'],
+    quantity: ['quantity', 'qty'],
+    salary: ['salary', 'employee', 'employeesalary'],
+    diesel: ['diesel', 'dieselexpense'],
+    ebbill: ['ebbill', 'eb', 'electricity'],
+    snacks: ['snacks', 'snacksbill'],
+    vehicle: ['vehicle', 'maintenance', 'vehiclemaintenance'],
+    other: ['other', 'othercharges'],
+    otherdesc: ['otherdesc', 'description', 'desc'],
+    notes: ['notes', 'note', 'remark', 'remarks']
+  };
+
+  const rowKeys = {};
+  for (const k of Object.keys(row)) {
+    rowKeys[k.toLowerCase().replace(/[\s_-]+/g, '')] = k;
+  }
+
+  for (const [targetKey, sourceNames] of Object.entries(map)) {
+    let foundValue = undefined;
+    for (const name of sourceNames) {
+      if (rowKeys[name] !== undefined) {
+        foundValue = row[rowKeys[name]];
+        break;
+      }
+    }
+    normalized[targetKey] = foundValue;
+  }
+  return normalized;
+}
 
 const upload = multer({ storage: multer.memoryStorage() });
 
@@ -28,9 +65,9 @@ router.get('/', requireAuth, (req, res) => {
         (r.date||'').includes(q)
       );
     }
-    if (date)  data = data.filter(r => (r.date||'').slice(0,10) === date);
-    if (month) data = data.filter(r => (r.date||'').slice(0,7) === month);
-    if (year)  data = data.filter(r => (r.date||'').slice(0,4) === year);
+    if (date)  data = data.filter(r => parseSafeDate(r.date) === date);
+    if (month) data = data.filter(r => parseSafeDate(r.date).slice(0,7) === month);
+    if (year)  data = data.filter(r => parseSafeDate(r.date).slice(0,4) === year);
 
     const total = data.length;
     const pages = Math.ceil(total / limit);
@@ -85,7 +122,24 @@ router.post('/import', requireAuth, upload.single('file'), (req, res) => {
     const rows = XLSX.utils.sheet_to_json(ws);
     let imported = 0;
     rows.forEach(row => {
-      const calc = calculateEntry(row);
+      const norm = normalizeImportRow(row);
+      if (!norm.date || !norm.stockname) return;
+      const calc = calculateEntry({
+        date: norm.date,
+        time: norm.time || '00:00',
+        stockName: norm.stockname,
+        stockRate: norm.stockrate || 0,
+        sellingRate: norm.sellingrate || 0,
+        quantity: norm.quantity || 0,
+        salary: norm.salary || 0,
+        diesel: norm.diesel || 0,
+        ebBill: norm.ebbill || 0,
+        snacks: norm.snacks || 0,
+        vehicle: norm.vehicle || 0,
+        other: norm.other || 0,
+        otherDesc: norm.otherdesc || '',
+        notes: norm.notes || '',
+      });
       addAccount(calc);
       imported++;
     });
@@ -100,8 +154,8 @@ router.get('/export', requireAuth, (req, res) => {
   try {
     const { month='', year='' } = req.query;
     let data = getAllAccounts();
-    if (month) data = data.filter(r => (r.date||'').slice(0,7) === month);
-    if (year)  data = data.filter(r => (r.date||'').slice(0,4) === year);
+    if (month) data = data.filter(r => parseSafeDate(r.date).slice(0,7) === month);
+    if (year)  data = data.filter(r => parseSafeDate(r.date).slice(0,4) === year);
 
     const wb = XLSX.utils.book_new();
     const ws = XLSX.utils.json_to_sheet(data);

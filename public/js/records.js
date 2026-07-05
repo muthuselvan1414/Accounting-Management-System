@@ -31,7 +31,7 @@ async function loadRecords() {
     
     t.innerHTML = res.data.map(r => `
       <tr>
-        <td>${(r.date||'').slice(0,10)}</td>
+        <td>${safeDateStr(r.date)}</td>
         <td>${r.time||''}</td>
         <td style="font-weight:600">${r.stockName}</td>
         <td>${r.quantity}</td>
@@ -90,7 +90,7 @@ async function viewRecord(id) {
     document.getElementById('viewBody').innerHTML = `
       <table class="table-wrap" style="width:100%;font-size:0.9rem">
         <tbody>
-          <tr><td style="color:var(--text-muted);width:40%">Date & Time</td><td style="font-weight:600">${r.date} ${r.time||''}</td></tr>
+          <tr><td style="color:var(--text-muted);width:40%">Date & Time</td><td style="font-weight:600">${safeDateStr(r.date)} ${r.time||''}</td></tr>
           <tr><td style="color:var(--text-muted)">Stock Name</td><td style="font-weight:600">${r.stockName}</td></tr>
           <tr><td style="color:var(--text-muted)">Quantity</td><td>${r.quantity}</td></tr>
           <tr><td style="color:var(--text-muted)">Income</td><td class="pos">${fmt(r.income)}</td></tr>
@@ -117,7 +117,7 @@ async function editRecord(id) {
     const res = await api(`/api/records/${id}`);
     const r = res.data;
     document.getElementById('eId').value = r.id;
-    document.getElementById('eDate').value = (r.date||'').slice(0,10);
+    document.getElementById('eDate').value = safeDateStr(r.date);
     document.getElementById('eTime').value = r.time||'';
     document.getElementById('eStock').value = r.stockName;
     document.getElementById('eStockRate').value = r.stockRate||0;
